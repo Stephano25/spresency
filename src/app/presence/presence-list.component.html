@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  <h2>📋 Liste des présences</h2>
+
+  <div *ngIf="loading" class="alert alert-info">Chargement...</div>
+
+  <table *ngIf="!loading && presences.length > 0" class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Participant</th>
+        <th>Méthode</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of presences">
+        <td>{{ p.participantId }}</td>
+        <td>{{ p.method }}</td>
+        <td>{{ formatDate(p.timestamp) }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && presences.length === 0" class="alert alert-warning mt-3">
+    Aucune présence enregistrée.
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar" [class.closed]="!sidebarOpen">
+    <h2 class="logo">SPresency</h2>
+    <ul>
+      <li routerLink="/dashboard" routerLinkActive="active">🏠 Accueil</li>
+      <li routerLink="/participants" routerLinkActive="active">👤 Participants</li>
+      <li routerLink="/departments" routerLinkActive="active">🏢 Départements</li>
+      <li routerLink="/presence/record" routerLinkActive="active">🕒 Enregistrer présence</li>
+      <li routerLink="/presence/list" routerLinkActive="active">📋 Liste présences</li>
+    </ul>
+    <button class="logout" (click)="logout()">🚪 Déconnexion</button>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="topbar">
+      <button class="toggle" (click)="toggleSidebar()">☰</button>
+      <h3>Tableau de bord</h3>
+    </div>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

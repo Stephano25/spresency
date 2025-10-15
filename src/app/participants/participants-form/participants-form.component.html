@@ -1,0 +1,53 @@
+<form (ngSubmit)="saveParticipant()">
+  <div class="form-group">
+    <label>Nom</label>
+    <input type="text" [(ngModel)]="participant.nom" name="nom" class="form-control" required>
+  </div>
+
+  <div class="form-group">
+    <label>Prénom</label>
+    <input type="text" [(ngModel)]="participant.prenom" name="prenom" class="form-control" required>
+  </div>
+
+  <div class="form-group">
+    <label>Département</label>
+    <select 
+      [(ngModel)]="participant.departement" 
+      name="departement" 
+      class="form-control" 
+      required 
+      (ngModelChange)="updateAvailableParcours()">
+      
+      <option value="" disabled selected>Sélectionner un département</option>
+      <option *ngFor="let dep of departments" [value]="dep.nom">{{ dep.nom }} ({{ dep.initiale }})</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Parcours</label>
+    <select 
+      multiple 
+      size="5" 
+      [(ngModel)]="participant.parcours" 
+      name="parcours" 
+      class="form-control" 
+      required
+      [disabled]="!participant.departement || availableParcours.length === 0">
+      
+      <option 
+        *ngIf="availableParcours.length === 0 && participant.departement" 
+        value="" 
+        disabled>
+        Aucun parcours disponible.
+      </option>
+      <option *ngFor="let p of availableParcours" [value]="p">{{ p }}</option>
+    </select>
+    
+    <small class="form-text text-muted">
+      Maintenez la touche **Ctrl (ou Cmd)** pour sélectionner plusieurs parcours.
+      <span *ngIf="!participant.departement">Veuillez sélectionner un département d'abord.</span>
+    </small>
+  </div>
+
+  <button type="submit" class="btn btn-success mt-3">Enregistrer</button>
+</form>

@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h2>Liste des participants</h2>
+  <div class="mb-3">
+    <button class="btn btn-primary" routerLink="/participants/add">Ajouter un participant</button>
+  </div>
+
+  <table class="table table-striped" *ngIf="participants.length > 0">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Département</th>
+        <th>Parcours</th> <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of participants">
+        <td>{{p.nom}}</td>
+        <td>{{p.prenom}}</td>
+        <td>{{p.departement}}</td>
+        <td>{{p.parcours.join(', ')}}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" [routerLink]="['/participants/edit', p._id]">Modifier</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteParticipant(p._id)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="participants.length === 0">Aucun participant trouvé.</div>
+</div>

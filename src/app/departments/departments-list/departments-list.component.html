@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h2>Liste des départements</h2>
+
+  <div class="mb-3">
+    <button class="btn btn-primary" routerLink="/departments/add">Ajouter un département</button>
+  </div>
+
+  <table class="table table-striped" *ngIf="departments.length > 0">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Initiale</th>
+        <th>Parcours</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of departments">
+        <td>{{ d.nom }}</td>
+        <td>{{ d.initiale }}</td>
+        <td>{{ d.parcours.join(', ') }}</td> 
+        <td>
+          <button class="btn btn-warning btn-sm" [routerLink]="['/departments/edit', d._id]">Modifier</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteDepartment(d._id)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="departments.length === 0">Aucun département trouvé.</div>
+</div>

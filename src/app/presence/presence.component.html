@@ -1,0 +1,47 @@
+<div class="container mt-4">
+  <h2>Enregistrement de présence</h2>
+
+  <!-- Méthode d'enregistrement -->
+  <div class="mb-3">
+    <label>Méthode :</label>
+    <select [(ngModel)]="method" class="form-select">
+      <option value="fingerprint">Empreinte digitale</option>
+      <option value="face">Reconnaissance faciale</option>
+      <option value="barcode">Code-barres / QR</option>
+    </select>
+  </div>
+
+  <!-- Participant (sauf barcode) -->
+  <div class="mb-3" *ngIf="method !== 'barcode'">
+    <label>ID Participant :</label>
+    <input type="text" [(ngModel)]="participantId" class="form-control" placeholder="ID participant"/>
+  </div>
+
+  <!-- Code-barre / QR code -->
+  <div class="mb-3" *ngIf="method === 'barcode'">
+    <label>Scanner le code :</label>
+    <input type="text" [(ngModel)]="scannedCode" class="form-control" placeholder="Scannez le code" (change)="onScanBarcode(scannedCode)" />
+  </div>
+
+  <button class="btn btn-success" (click)="recordPresence()" *ngIf="method !== 'barcode'">Enregistrer</button>
+
+  <hr>
+
+  <h3>Présences enregistrées</h3>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Participant ID</th>
+        <th>Méthode</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of presences">
+        <td>{{ p.participantId }}</td>
+        <td>{{ p.method }}</td>
+        <td>{{ p.timestamp | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

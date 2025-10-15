@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  <h2>Enregistrer la présence</h2>
+
+  <div class="form-group">
+    <label>ID du participant :</label>
+    <input type="text" [(ngModel)]="participantId" class="form-control" />
+  </div>
+
+  <div class="form-group mt-3">
+    <label>Méthode :</label>
+    <select [(ngModel)]="method" class="form-control">
+      <option value="fingerprint">Empreinte digitale</option>
+      <option value="face">Reconnaissance faciale</option>
+      <option value="barcode">Code-barres</option>
+    </select>
+  </div>
+
+  <div *ngIf="method !== 'fingerprint'" class="form-group mt-3">
+    <label>Fichier image :</label>
+    <input type="file" (change)="onFileSelected($event)" class="form-control" />
+  </div>
+
+  <button class="btn btn-primary mt-3" (click)="recordPresence()">Enregistrer</button>
+
+  <div *ngIf="message" class="alert alert-success mt-3">{{ message }}</div>
+</div>
